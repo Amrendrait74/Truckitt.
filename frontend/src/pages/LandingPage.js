@@ -37,7 +37,7 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <Truck className="w-8 h-8" />
-            <h1 className="text-2xl font-black tracking-tight" style={{ fontFamily: 'Chivo, sans-serif' }}>HAUL</h1>
+            <h1 className="text-2xl font-black tracking-tight" style={{ fontFamily: 'Chivo, sans-serif' }}>TRUCKIT</h1>
           </div>
           <div className="flex gap-4">
             {token ? (
