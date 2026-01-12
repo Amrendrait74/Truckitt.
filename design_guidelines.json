@@ -128,5 +128,5 @@
     "Ensure all images have alt text.",
     "Mobile-first responsive design is mandatory."
   ],
-  "instructions_to_main_agent": "You are building 'Haul', a brutalist/swiss-style logistics app. Ignore the default 'rounded-lg' look of Shadcn. Override it to 'rounded-none' or 'rounded-sm'. Use the provided image URLs for the truck selection. The dashboard should look like a technical manifest or spreadsheet, not a soft SaaS dashboard. Use the 'Chivo' font for all headings to give it that industrial weight."
+  "instructions_to_main_agent": "You are building 'TruckIt', a brutalist/swiss-style logistics app. Ignore the default 'rounded-lg' look of Shadcn. Override it to 'rounded-none' or 'rounded-sm'. Use the provided image URLs for the truck selection. The dashboard should look like a technical manifest or spreadsheet, not a soft SaaS dashboard. Use the 'Chivo' font for all headings to give it that industrial weight."
 }
