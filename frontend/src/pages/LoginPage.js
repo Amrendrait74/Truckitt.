@@ -5,6 +5,26 @@ import { API, AuthContext } from '../App';
 import { Truck, Mail, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 
+const TruckLogo = ({ onClick }) => {
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const handleClick = () => {
+    setIsAnimating(true);
+    setTimeout(() => setIsAnimating(false), 800);
+    if (onClick) onClick();
+  };
+
+  return (
+    <div className="flex items-center gap-3 cursor-pointer" onClick={handleClick}>
+      <Truck 
+        className={`w-8 h-8 transition-transform duration-700 ${isAnimating ? 'translate-x-12' : ''}`}
+        style={{ transition: 'transform 0.7s cubic-bezier(0.4, 0, 0.2, 1)' }}
+      />
+      <h1 className="text-2xl font-black tracking-tight" style={{ fontFamily: 'Chivo, sans-serif' }}>TruckIt.</h1>
+    </div>
+  );
+};
+
 const LoginPage = () => {
   const navigate = useNavigate();
   const { login } = useContext(AuthContext);
