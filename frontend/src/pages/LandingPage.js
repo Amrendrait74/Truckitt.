@@ -1,0 +1,206 @@
+import { useState, useEffect, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { API, AuthContext } from '../App';
+import { Truck, ArrowRight, Clock, Shield, MapPin } from 'lucide-react';
+
+const LandingPage = () => {
+  const navigate = useNavigate();
+  const { token } = useContext(AuthContext);
+  const [trucks, setTrucks] = useState([]);
+
+  useEffect(() => {
+    fetchTrucks();
+  }, []);
+
+  const fetchTrucks = async () => {
+    try {
+      const response = await axios.get(`${API}/trucks`);
+      setTrucks(response.data);
+    } catch (error) {
+      console.error('Error fetching trucks:', error);
+    }
+  };
+
+  const handleBookNow = (truckType) => {
+    if (token) {
+      navigate(`/book/${truckType}`);
+    } else {
+      navigate('/login');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <Truck className="w-8 h-8" />
+            <h1 className="text-2xl font-black tracking-tight" style={{ fontFamily: 'Chivo, sans-serif' }}>HAUL</h1>
+          </div>
+          <div className="flex gap-4">
+            {token ? (
+              <button
+                onClick={() => navigate('/dashboard')}
+                className="px-6 py-2 bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors duration-200"
+                data-testid="nav-dashboard-btn"
+                style={{ fontFamily: 'Chivo, sans-serif' }}
+              >
+                DASHBOARD
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={() => navigate('/login')}
+                  className="px-6 py-2 border-2 border-gray-900 text-gray-900 font-bold hover:bg-gray-100 transition-colors duration-200"
+                  data-testid="nav-login-btn"
+                  style={{ fontFamily: 'Chivo, sans-serif' }}
+                >
+                  LOGIN
+                </button>
+                <button
+                  onClick={() => navigate('/register')}
+                  className="px-6 py-2 bg-yellow-400 text-black font-bold hover:bg-yellow-500 transition-colors duration-200"
+                  data-testid="nav-register-btn"
+                  style={{ fontFamily: 'Chivo, sans-serif' }}
+                >
+                  REGISTER
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative h-[600px] bg-gray-900 overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1638368885492-7df8ff32920d?crop=entropy&cs=srgb&fm=jpg&q=85" 
+          alt="Logistics Warehouse" 
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center">
+          <h1 
+            className="text-5xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight mb-6"
+            style={{ fontFamily: 'Chivo, sans-serif' }}
+            data-testid="hero-title"
+          >
+            MOVE CARGO.<br/>NO LIMITS.
+          </h1>
+          <p className="text-lg text-gray-300 max-w-2xl mb-8" style={{ fontFamily: 'Inter, sans-serif' }}>
+            Professional truck booking for businesses and individuals. Choose your truck size, book instantly, and track your cargo in real-time.
+          </p>
+          <button
+            onClick={() => {
+              document.getElementById('trucks-section').scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="w-fit px-8 py-4 bg-yellow-400 text-black font-bold hover:bg-yellow-500 transition-colors duration-200 flex items-center gap-2"
+            data-testid="hero-cta-btn"
+            style={{ fontFamily: 'Chivo, sans-serif' }}
+          >
+            SELECT TRUCK
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-16 px-6 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="p-8 border border-gray-200" data-testid="feature-instant">
+              <Clock className="w-12 h-12 mb-4" />
+              <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Chivo, sans-serif' }}>INSTANT BOOKING</h3>
+              <p className="text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>Book your truck in seconds. No waiting, no hassle.</p>
+            </div>
+            <div className="p-8 border border-gray-200" data-testid="feature-track">
+              <MapPin className="w-12 h-12 mb-4" />
+              <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Chivo, sans-serif' }}>REAL-TIME TRACKING</h3>
+              <p className="text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>Track your cargo from pickup to delivery.</p>
+            </div>
+            <div className="p-8 border border-gray-200" data-testid="feature-secure">
+              <Shield className="w-12 h-12 mb-4" />
+              <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'Chivo, sans-serif' }}>SECURE & RELIABLE</h3>
+              <p className="text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>Professional drivers and insured transport.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Truck Types */}
+      <section id="trucks-section" className="py-20 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <h2 
+            className="text-4xl sm:text-5xl font-black tracking-tight mb-12" 
+            style={{ fontFamily: 'Chivo, sans-serif' }}
+            data-testid="trucks-section-title"
+          >
+            SELECT YOUR TRUCK
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {trucks.map((truck) => (
+              <div 
+                key={truck.id} 
+                className="bg-white border border-gray-200 hover:border-gray-900 transition-colors duration-200"
+                data-testid={`truck-card-${truck.type}`}
+              >
+                <img 
+                  src={truck.image_url} 
+                  alt={truck.name} 
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-6">
+                  <h3 
+                    className="text-xl font-bold mb-2 uppercase" 
+                    style={{ fontFamily: 'Chivo, sans-serif' }}
+                  >
+                    {truck.name}
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    {truck.description}
+                  </p>
+                  <div className="mb-4 text-sm" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                    <div className="flex justify-between mb-1">
+                      <span className="text-gray-600">Capacity:</span>
+                      <span className="font-medium">{truck.capacity}</span>
+                    </div>
+                    <div className="flex justify-between mb-1">
+                      <span className="text-gray-600">Size:</span>
+                      <span className="font-medium">{truck.dimensions}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Base Price:</span>
+                      <span className="font-bold">₹{truck.base_price}</span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleBookNow(truck.type)}
+                    className="w-full py-3 bg-gray-900 text-white font-bold hover:bg-gray-800 transition-colors duration-200"
+                    data-testid={`book-truck-${truck.type}-btn`}
+                    style={{ fontFamily: 'Chivo, sans-serif' }}
+                  >
+                    BOOK NOW
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12 px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Truck className="w-8 h-8" />
+            <h3 className="text-2xl font-black" style={{ fontFamily: 'Chivo, sans-serif' }}>HAUL</h3>
+          </div>
+          <p className="text-gray-400" style={{ fontFamily: 'Inter, sans-serif' }}>Professional truck booking service</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default LandingPage;
