@@ -210,7 +210,7 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
             <Truck className="w-8 h-8" />
-            <h3 className="text-2xl font-black" style={{ fontFamily: 'Chivo, sans-serif' }}>TRUCKIT</h3>
+            <h3 className="text-2xl font-black" style={{ fontFamily: 'Chivo, sans-serif' }}>TruckIt.</h3>
           </div>
           <p className="text-gray-400" style={{ fontFamily: 'Inter, sans-serif' }}>Professional truck booking service</p>
         </div>
