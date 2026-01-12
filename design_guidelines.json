@@ -1,0 +1,132 @@
+{
+  "identity": {
+    "name": "Haul",
+    "archetype": "Swiss & High-Contrast",
+    "vibe": "Industrial, Precision, Authority",
+    "emotional_tone": "Reliable, Efficient, Strong"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Chivo, sans-serif",
+      "weights": ["900", "700"],
+      "tracking": "tracking-tight",
+      "usage": "Use for all section headers, hero text, and major calls to action. All caps for top-level headers."
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "tracking": "tracking-normal",
+      "usage": "Use for descriptions, form labels, and data display."
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Use for pricing, dimensions, and technical specs."
+    }
+  },
+  "colors": {
+    "primary": {
+      "name": "Safety Yellow",
+      "hex": "#FACC15",
+      "tailwind": "bg-yellow-400",
+      "text_contrast": "text-black"
+    },
+    "secondary": {
+      "name": "Industrial Black",
+      "hex": "#111827",
+      "tailwind": "bg-gray-900",
+      "text_contrast": "text-white"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "subtle": "#F3F4F6",
+      "dark": "#000000"
+    },
+    "accent": {
+      "success": "#10B981",
+      "error": "#EF4444",
+      "warning": "#F59E0B"
+    },
+    "rules": [
+      "Use Safety Yellow sparingly for primary actions (Book Now, Confirm).",
+      "Use Industrial Black for strong structural elements (Nav bars, Footers, Primary Buttons).",
+      "Backgrounds should be mostly White or very light Gray to maintain a clean, document-like feel.",
+      "Avoid gradients. Use solid, flat colors."
+    ]
+  },
+  "layout": {
+    "grid_system": "Bento Grid Protocol - Mode A (Tetris) for marketing, Mode B (High Density) for dashboard.",
+    "spacing": "Generous. Use p-8, p-12, p-16. Avoid cramped layouts.",
+    "containers": "Sharp corners. No border-radius (rounded-none) or very minimal (rounded-sm).",
+    "alignment": "Left-align text. Asymmetrical layouts preferred over centered symmetry."
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp edges (rounded-none). Bold text. Uppercase labels.",
+      "primary": "bg-gray-900 text-white hover:bg-gray-800",
+      "secondary": "border-2 border-gray-900 text-gray-900 hover:bg-gray-100",
+      "cta": "bg-yellow-400 text-black hover:bg-yellow-500 font-bold"
+    },
+    "cards": {
+      "style": "Flat, 1px solid border (border-gray-200). No shadow. Padding p-6 or p-8.",
+      "hover": "hover:border-gray-900 transition-colors duration-200"
+    },
+    "inputs": {
+      "style": "h-12 rounded-none border-2 border-gray-200 focus:border-gray-900 focus:ring-0 bg-gray-50"
+    },
+    "navigation": {
+      "style": "Sticky top. Solid background (white or black). 1px bottom border. No transparency."
+    }
+  },
+  "visual_enhancers": {
+    "borders": "Use 1px solid borders to define sections. 'Grid Borders' style for dashboards.",
+    "icons": "Phosphor Icons (Bold or Fill weight).",
+    "textures": "Subtle noise/grain on dark backgrounds if needed, but keep it mostly clean vector.",
+    "motion": "Fast, snappy transitions (0.2s ease-out). No bouncy springs. Slide-ins for panels."
+  },
+  "media": {
+    "image_style": "High contrast, desaturated or black & white with yellow accents. Object-focused.",
+    "assets": {
+      "truck_mini": {
+        "url": "https://images.unsplash.com/photo-1616620257724-efd171320273?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Mini Truck / Van",
+        "category": "trucks"
+      },
+      "truck_normal": {
+        "url": "https://images.unsplash.com/photo-1668652164517-c760a97e6fc3?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Normal Box Truck",
+        "category": "trucks"
+      },
+      "truck_large": {
+        "url": "https://images.unsplash.com/photo-1601467995997-ac1ae9a8fff4?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Large Truck",
+        "category": "trucks"
+      },
+      "truck_xl": {
+        "url": "https://images.unsplash.com/photo-1734903251828-b8d4c0423e56?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "XL Semi Truck",
+        "category": "trucks"
+      },
+      "hero_bg": {
+        "url": "https://images.unsplash.com/photo-1638368885492-7df8ff32920d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Logistics Warehouse",
+        "category": "backgrounds"
+      }
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure WCAG AA compliance. Black text on Yellow background is safe. White on Black is safe.",
+    "focus_states": "Visible thick outline (ring-2 ring-offset-2 ring-black).",
+    "reduced_motion": "Respect prefers-reduced-motion media query."
+  },
+  "universal_guidelines": [
+    "Do not use gradients. Stick to flat, solid colors.",
+    "Do not use rounded corners > 4px. Prefer 0px (sharp).",
+    "Use 'data-testid' on all interactive elements.",
+    "Do not use transparent backgrounds for headers or overlays.",
+    "Use 'sonner' for toast notifications.",
+    "Use 'lucide-react' or '@phosphor-icons/react' for icons.",
+    "Ensure all images have alt text.",
+    "Mobile-first responsive design is mandatory."
+  ],
+  "instructions_to_main_agent": "You are building 'Haul', a brutalist/swiss-style logistics app. Ignore the default 'rounded-lg' look of Shadcn. Override it to 'rounded-none' or 'rounded-sm'. Use the provided image URLs for the truck selection. The dashboard should look like a technical manifest or spreadsheet, not a soft SaaS dashboard. Use the 'Chivo' font for all headings to give it that industrial weight."
+}
