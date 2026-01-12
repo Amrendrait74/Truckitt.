@@ -4,6 +4,25 @@ import axios from 'axios';
 import { API, AuthContext } from '../App';
 import { Truck, ArrowRight, Clock, Shield, MapPin } from 'lucide-react';
 
+const TruckLogo = () => {
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const handleClick = () => {
+    setIsAnimating(true);
+    setTimeout(() => setIsAnimating(false), 800);
+  };
+
+  return (
+    <div className="flex items-center gap-3 cursor-pointer" onClick={handleClick}>
+      <Truck 
+        className={`w-8 h-8 transition-transform duration-700 ${isAnimating ? 'translate-x-12' : ''}`}
+        style={{ transition: 'transform 0.7s cubic-bezier(0.4, 0, 0.2, 1)' }}
+      />
+      <h1 className="text-2xl font-black tracking-tight" style={{ fontFamily: 'Chivo, sans-serif' }}>TruckIt.</h1>
+    </div>
+  );
+};
+
 const LandingPage = () => {
   const navigate = useNavigate();
   const { token } = useContext(AuthContext);
